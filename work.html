@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work | devBamss</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Projects by Islamiat Adesanya: Farm Direct, Treats By Rii and Nigerian Scrabble.">
+  <script>
+    (function () {
+      var r = document.documentElement, t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      r.dataset.theme = t || 'dark';
+      r.classList.add('js');
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/work.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/work.js" defer></script>
+</head>
+<body class="work-page">
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <div class="iris" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <a class="brand" href="index.html">devBamss</a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch theme">◐</button>
+    <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu">☰</button>
+  </header>
+
+  <main id="main">
+    <section class="panel">
+      <h1>Ideas, built to work.</h1>
+
+      <div class="carousel">
+        <div class="controls">
+          <button type="button" class="prev" aria-label="Previous project">←</button>
+          <button type="button" class="tab">Treats By Rii</button>
+          <button type="button" class="tab">Scrabble</button>
+          <button type="button" class="tab">Farm Direct</button>
+          <button type="button" class="next" aria-label="Next project">→</button>
+        </div>
+
+        <div class="track" tabindex="0" role="region" aria-label="Projects, swipe or use arrow keys">
+          <article class="project">
+            <div class="card">
+              <div class="visual" data-title="Treats By Rii">
+                <img src="images/treatsByRii.png" alt="Treats By Rii screenshot" draggable="false">
+                <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Supabase</span>
+              </div>
+              <div class="info">
+                <p class="status">Live</p>
+                <h2>Treats By Rii</h2>
+                <p>An online dessert shop that simplifies ordering, bank transfer verification and order management.</p>
+                <details>
+                  <summary>Key features</summary>
+                  <ul><li>Cart, guest checkout and customer accounts</li><li>Payment receipt uploads</li><li>Admin dashboard for payments, orders and products</li><li>Order confirmation emails</li></ul>
+                </details>
+                <!-- EDIT: Treats By Rii links -->
+                <p class="actions">
+                  <a class="btn" href="https://treats-by-rii.vercel.app/" target="_blank" rel="noopener">Live site</a>
+                  <a class="btn" href="https://github.com/adesanyai/treats-by-rii" target="_blank" rel="noopener">GitHub</a>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="card">
+              <div class="visual" data-title="Nigerian Scrabble">
+                <img src="images/scrabble.png" alt="Nigerian Scrabble screenshot" draggable="false">
+                <span class="chip">React</span><span class="chip">TypeScript</span>
+              </div>
+              <div class="info">
+                <p class="status">In progress</p>
+                <h2>Nigerian Scrabble</h2>
+                <p>A word game concept that welcomes English and Nigerian Pidgin words such as “abeg” and “nawa”. I’m currently building its front end.</p>
+                <p class="stack">TypeScript and React (learning as I build)</p>
+                <details>
+                  <summary>Planned features</summary>
+                  <ul><li>Word validation and scoring</li><li>Dictionary support</li><li>Word suggestions from players</li><li>Admin approval of new words</li></ul>
+                </details>
+                <p class="actions">
+                  <!-- <a class="btn" href="LIVE-URL" target="_blank" rel="noopener" >Live site</a> -->
+                  <a class="btn" href="https://github.com/adesanyai/worDey" target="_blank" rel="noopener">GitHub</a>
+                 
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="card">
+              <div class="visual" data-title="Farm Direct">
+                <img src="images/farmDirect.png" alt="Farm Direct screenshot" draggable="false">
+                <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+              </div>
+              <div class="info">
+                <p class="status">Live</p>
+                <h2>Farm Direct</h2>
+                <p>A demo marketplace showing how farmers could sell directly to buyers. It stores data in the browser for now.</p>
+                <details>
+                  <summary>Features demonstrated</summary>
+                  <ul><li>Farmer and buyer registration</li><li>Produce listings and purchase requests</li><li>Order management</li><li>Delivery coordination</li></ul>
+                </details>
+                <p class="actions">
+                  <a class="btn" href="https://farmdirect-pink.vercel.app/" target="_blank" rel="noopener">Live site</a>
+                  <a class="btn" href="https://github.com/adesanyai/farmDirect" target="_blank" rel="noopener">GitHub</a>
+                 
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="pause" type="button">Pause motion</button>
+  <footer class="footer">
+    <p>© 2026 devBamss. Designed and built by me.</p>
+    <p>
+      <a href="https://github.com/adesanyai" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/islamiat-adesanya-bb6324337" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:devbamss.tech@gmail.com">Email</a>
+      <a href="https://wa.me/2349134258725">WhatsApp</a>
+
+    </p>
+  </footer>
+</body>
+</html>

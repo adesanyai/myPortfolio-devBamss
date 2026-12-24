@@ -1,0 +1,49 @@
+.work-page .panel { justify-content:flex-start; padding:96px 1rem 4rem; }
+.work-page .dots { display:none; }
+.carousel { width:min(1120px,100%); text-shadow:none; }
+.controls { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.controls button { min-width:44px; min-height:44px; padding:0 1rem; border-radius:99px; border:1px solid var(--g2); background:var(--bg); color:inherit; font:600 .9rem 'Instrument Sans',sans-serif; cursor:pointer; }
+.controls [aria-current] { color:#fff; border-color:transparent; background:linear-gradient(100deg,#c4006a,#6420e0); }
+.controls button:disabled { opacity:.35; cursor:default; }
+
+.track { position:relative; display:flex; align-items:flex-start; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; }
+.track::-webkit-scrollbar { display:none; }
+.project { flex:0 0 100%; min-width:0; scroll-snap-align:center; scroll-snap-stop:always; padding:28px 20px; perspective:1400px; text-align:left; }
+
+/* 3D cube swipe: each card hinges on the edge facing its neighbour */
+.card { display:grid; grid-template-columns:1.1fr 1fr; gap:2.5rem; align-items:center; padding:2rem; border-radius:32px; border:1px solid var(--g2); background:color-mix(in srgb,var(--bg) 85%,transparent); box-shadow:0 0 30px -16px var(--g2);
+  transform-origin:calc(50% - clamp(-50%,var(--o,0)*10000%,50%)) 50%;
+  transform:rotateY(calc(var(--o,0)*90deg + var(--ry,0deg)*.5)) rotateX(calc(var(--rx,0deg)*.5));
+  filter:brightness(calc(1 - var(--a,0)*.5)); transition:transform .12s linear,filter .12s; }
+
+.visual { position:relative; aspect-ratio:4/3; padding:26px; border-radius:22px; background:linear-gradient(135deg,#63103f,#2d1466,#06404f); }
+.visual::before { content:attr(data-title); position:absolute; inset:0; display:grid; place-items:center; color:#fff; font:800 1.4rem Unbounded,sans-serif; text-align:center; }
+.visual:has(img) { aspect-ratio:auto; }
+.visual:has(img)::before { display:none; }
+.visual img { display:block; width:100%; height:auto; max-height:55svh; object-fit:contain; border-radius:4px; }
+
+.chip { position:absolute; padding:.35rem .75rem; border-radius:99px; color:#fff; font:600 .8rem 'Instrument Sans',sans-serif; background:linear-gradient(135deg,#c4006a,#6420e0); box-shadow:0 8px 18px #0006; animation:hover3d 6s ease-in-out infinite alternate; }
+.chip:nth-of-type(1) { top:-12px; left:-10px; }
+.chip:nth-of-type(2) { top:-12px; right:-10px; animation-delay:-2s; }
+.chip:nth-of-type(3) { bottom:-12px; left:-10px; animation-delay:-4s; }
+.chip:nth-of-type(4) { bottom:-12px; right:-10px; animation-delay:-1s; }
+@keyframes hover3d { from { transform:translateY(-3px) rotate(-5deg); } to { transform:translateY(4px) rotate(5deg); } }
+
+.project h2 { font-size:clamp(1.6rem,3.4vw,2.7rem); margin:.25rem 0 .75rem; }
+.status { color:var(--g3); font-weight:600; }
+.stack { font-size:.95rem; opacity:.85; }
+summary { min-height:44px; display:flex; align-items:center; gap:.5rem; cursor:pointer; font-weight:600; color:var(--g1); }
+summary::before { content:"+"; font-size:1.5rem; transition:rotate .3s; }
+details[open] summary::before { rotate:45deg; }
+details ul { margin:0 0 1rem; padding-left:1.2rem; }
+.project .actions { justify-content:flex-start; margin:0; }
+.project .btn { padding:.65rem 1.2rem; }
+.paused .chip { animation-play-state:paused; }
+
+@media (max-width:860px) {
+  .card { grid-template-columns:1fr; gap:1.5rem; padding:1.25rem; }
+  .project { padding-inline:10px; }
+  .visual { padding:22px; }
+  .visual img { max-height:40svh; }
+}
+@media (prefers-reduced-motion:reduce) { .card { transform:none; filter:none; } }

@@ -9,7 +9,7 @@ a { color:inherit; }
 .skip { position:fixed; top:-5rem; left:1rem; z-index:40; background:var(--bg); padding:.5rem; }
 .skip:focus { top:1rem; }
 
-.header { position:fixed; inset:0 0 auto; z-index:20; height:72px; display:flex; align-items:center; gap:1rem; padding-inline:4vw; }
+.header { position:fixed; inset:0 0 auto; z-index:20; height:72px; display:flex; align-items:center; gap:1rem; padding-inline:4vw;}
 .brand { font:800 1.3rem Unbounded,sans-serif; text-decoration:none; margin-right:auto; }
 .menu { display:flex; gap:2rem; }
 .menu a { text-decoration:none; font-weight:600; transition:.3s; }
@@ -32,9 +32,9 @@ a { color:inherit; }
 .btn:hover { scale:1.1; box-shadow:0 0 40px var(--g1); }
 .btn.solid { border:0; color:#fff; background:linear-gradient(100deg,#c4006a,#6420e0); }
 .pause { position:fixed; right:1rem; bottom:1rem; z-index:10; min-height:44px; padding:0 1rem; border-radius:99px; border:1px solid var(--g2); background:var(--bg); color:inherit; cursor:pointer; }
-.footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 2rem; padding:1.5rem 4vw 5rem; color:#fff; background:linear-gradient(100deg,#8b0a55,#3b148c,#00546b); }
-.footer a { margin-right:1.25rem; }
-.footerContact{text-decoration: none;}
+.footer {display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 2rem; padding:1.5rem 4vw 5rem; color:#fff; background:linear-gradient(100deg,#8b0a55,#3b148c,#00546b); }
+.footer a { margin-right:1.25rem;text-decoration: none;}
+
 .iris { position:fixed; inset:0; z-index:50; pointer-events:none; background:linear-gradient(135deg,#ff2e93,#7b2fff,#00c9e8); clip-path:circle(0 at var(--x,50%) var(--y,50%)); transition:clip-path .8s cubic-bezier(.7,0,.2,1); }
 .iris.go { clip-path:circle(150% at var(--x,50%) var(--y,50%)); }
 ::view-transition-old(root),::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
@@ -47,7 +47,9 @@ a { color:inherit; }
   .js .menu.open { visibility:visible; clip-path:circle(150% at 90% 0); }
   .menu-open { overflow:hidden; }
   html:not(.js) .header { position:static; height:auto; flex-wrap:wrap; }
-}
+  .footer a { margin-right:0.95rem; }
+  .footer{font-size: 15px;}
+   .footer p:nth-child(1){ margin:0px;}}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important; }
   .pause { display:none; }

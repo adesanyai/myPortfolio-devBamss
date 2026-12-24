@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | devBamss</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="About Islamiat Adesanya, a junior JavaScript developer based in Lagos, Nigeria.">
+  <script>
+    (function () {
+      var r = document.documentElement, t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      r.dataset.theme = t || 'dark';
+      r.classList.add('js');
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/about.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/effects.js" defer></script>
+</head>
+<body class="about-page">
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <div class="iris" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <a class="brand" href="index.html">devBamss</a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="work.html">Work</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch theme">◐</button>
+    <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu">☰</button>
+  </header>
+
+  <main id="main">
+    <section class="panel">
+      <div class="intro">
+        <div class="intro-text">
+          <h1>Hello, I’m Islamiat.</h1>
+          <p>I’m a junior JavaScript developer in Lagos, Nigeria. I enjoy turning an idea into something people can click, use and explore.</p>
+        </div>
+        <div class="portrait">
+          <img src="images/headshot.jpg" alt="Islamiat Adesanya" onerror="this.parentElement.remove()">
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>My toolkit</h2>
+      <ul class="tools">
+        <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>Bootstrap</li><li>Supabase</li>
+      </ul>
+      <p class="learning">Currently learning: <strong>React</strong></p>
+    </section>
+
+    <section class="panel">
+      <h2>How I like to work</h2>
+      <ol class="steps">
+        <li><h3>Understand</h3><p>Start with the people using it and the problem to solve.</p></li>
+        <li><h3>Build</h3><p>Turn the plan into clear, responsive features.</p></li>
+        <li><h3>Refine</h3><p>Test, listen to feedback and improve.</p></li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>Ready for the next challenge.</h2>
+      <p>I’m looking for places to contribute and keep growing, in any sector.</p>
+      <p class="actions">
+        <a class="btn solid" href="contact.html">Get in touch</a>
+        <a class="btn" href="work.html">See my work</a>
+      </p>
+    </section>
+  </main>
+
+  <button class="pause" type="button">Pause motion</button>
+
+   <footer class="footer">
+    <p>© 2026 devBamss. Designed and built by me.</p>
+    <p>
+      <a href="https://github.com/adesanyai" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/islamiat-adesanya-bb6324337" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:devbamss.tech@gmail.com">Email</a>
+      <a href="https://wa.me/2349134258725">WhatsApp</a>
+
+    </p>
+  </footer>
+</body>
+</html>

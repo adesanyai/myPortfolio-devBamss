@@ -1,0 +1,33 @@
+.about-page .panel { justify-content:center; padding:96px 2.5rem 4rem; }
+.panel > p { max-width:34em; }
+
+/* Introduction: 60% text, 40% photo */
+.intro { display:grid; grid-template-columns:3fr 2fr; align-items:center; gap:3rem; width:min(1120px,100%); }
+.intro-text { text-align:left; }
+.intro h1 { font-size:clamp(2rem,4.8vw,3.8rem); }
+.intro-text p { font-size:1.2rem; }
+.portrait { padding:6px; border-radius:28px; background:linear-gradient(135deg,var(--g1),var(--g2),var(--g3)); box-shadow:0 0 36px -12px var(--g2); }
+.portrait img { display:block; width:100%; height:auto; border-radius:22px; }
+.intro-text,.portrait { transition:transform 1.1s cubic-bezier(.2,1.1,.3,1),opacity .8s,border-radius 1.1s; }
+.js .panel:not(.seen) .intro-text { opacity:0; transform:translateX(-90px); }
+.js .panel:not(.seen) .portrait { opacity:0; transform:translateX(120px) rotate(20deg) scale(.6); border-radius:50%; }
+
+.tools { display:grid; grid-template-columns:repeat(3,minmax(0,180px)); justify-content:center; gap:1rem; width:100%; padding:0; list-style:none; perspective:800px; }
+.tools li,.steps li { border:1px solid var(--g2); border-radius:22px; background:color-mix(in srgb,var(--bg) 82%,transparent); transition:transform .5s,box-shadow .5s; }
+.tools li { padding:1.5rem .5rem; font-weight:600; }
+.tools li:hover,.steps li:hover { transform:translateY(-6px) rotateX(10deg); box-shadow:0 14px 30px -12px var(--g1); }
+.learning { padding:.5rem 1.25rem; border:1px dashed var(--g3); border-radius:99px; }
+
+.steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; width:min(960px,100%); padding:0; list-style-position:inside; perspective:900px; }
+.steps li { padding:1.5rem; }
+.steps h3 { font-family:Unbounded,sans-serif; margin:.5rem 0; color:var(--g1); }
+
+@media (max-width:760px) {
+  .about-page .panel { padding-inline:1.25rem; }
+  .intro h1 { font-size:clamp(2rem,4.8vw,3.8rem);}
+  .intro { grid-template-columns:1fr; gap:1.5rem; }
+  .intro-text { text-align:center; }
+  .portrait { order:-1; width:min(200px,100%); margin-inline:auto; }
+  .tools { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .steps { grid-template-columns:1fr; }
+}
