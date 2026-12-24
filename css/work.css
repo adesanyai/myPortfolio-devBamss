@@ -6,15 +6,12 @@
 .controls [aria-current] { color:#fff; border-color:transparent; background:linear-gradient(100deg,#c4006a,#6420e0); }
 .controls button:disabled { opacity:.35; cursor:default; }
 
-.track { position:relative; display:flex; align-items:flex-start; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; }
+.track { position:relative; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; }
 .track::-webkit-scrollbar { display:none; }
-.project { flex:0 0 100%; min-width:0; scroll-snap-align:center; scroll-snap-stop:always; padding:28px 20px; perspective:1400px; text-align:left; }
+.project { flex:0 0 100%; min-width:0; scroll-snap-align:center; scroll-snap-stop:always; padding:28px 20px; text-align:left; }
 
-/* 3D cube swipe: each card hinges on the edge facing its neighbour */
-.card { display:grid; grid-template-columns:1.1fr 1fr; gap:2.5rem; align-items:center; padding:2rem; border-radius:32px; border:1px solid var(--g2); background:color-mix(in srgb,var(--bg) 85%,transparent); box-shadow:0 0 30px -16px var(--g2);
-  transform-origin:calc(50% - clamp(-50%,var(--o,0)*10000%,50%)) 50%;
-  transform:rotateY(calc(var(--o,0)*90deg + var(--ry,0deg)*.5)) rotateX(calc(var(--rx,0deg)*.5));
-  filter:brightness(calc(1 - var(--a,0)*.5)); transition:transform .12s linear,filter .12s; }
+.card { height:100%; display:grid; grid-template-columns:1.1fr 1fr; gap:2.5rem; align-items:center; padding:2rem; border-radius:32px; border:1px solid var(--g2); background:var(--bg); box-shadow:0 0 30px -16px var(--g2); transform:scale(.92); opacity:.4; transition:transform .5s ease,opacity .5s ease; }
+.project.active .card { transform:none; opacity:1; }
 
 .visual { position:relative; aspect-ratio:4/3; padding:26px; border-radius:22px; background:linear-gradient(135deg,#63103f,#2d1466,#06404f); }
 .visual::before { content:attr(data-title); position:absolute; inset:0; display:grid; place-items:center; color:#fff; font:800 1.4rem Unbounded,sans-serif; text-align:center; }
@@ -41,9 +38,8 @@ details ul { margin:0 0 1rem; padding-left:1.2rem; }
 .paused .chip { animation-play-state:paused; }
 
 @media (max-width:860px) {
-  .card { grid-template-columns:1fr; gap:1.5rem; padding:1.25rem; }
+  .card { grid-template-columns:1fr; align-content:start; gap:1.5rem; padding:1.25rem; }
   .project { padding-inline:10px; }
   .visual { padding:22px; }
   .visual img { max-height:40svh; }
 }
-@media (prefers-reduced-motion:reduce) { .card { transform:none; filter:none; } }
