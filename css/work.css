@@ -43,3 +43,9 @@ details ul { margin:0 0 1rem; padding-left:1.2rem; }
   .visual { padding:22px; }
   .visual img { max-height:40svh; }
 }
+
+@media (max-width:760px) {
+  .controls button { white-space:nowrap; }
+  .controls { gap:.25rem; flex-wrap:nowrap; }
+  .controls .tab { flex:1 1 auto; min-width:0; padding: .4rem; font-size:.55rem;}
+}
